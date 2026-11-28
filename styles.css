@@ -30,3 +30,9 @@ body.locked .page-shell{visibility:hidden}
 .install-submit{width:100%;height:49px;border:0;border-radius:13px;background:#d987a7;color:white;font-weight:700;cursor:pointer}
 .install-later{margin:14px auto 0;border:0;background:transparent;color:#a98796;font-size:12px;cursor:pointer}
 .install-help{margin:17px 0 0;padding:12px;border-radius:12px;background:#fff1f6;color:#8d6c7c;font-size:11px;line-height:1.7}
+
+/* Period duration fields */
+.period-end-label{margin-top:18px}
+.period-duration{min-height:20px;margin:12px 0 0;padding:11px 13px;border:1px solid #f5e2ea;border-radius:12px;background:#fff7fa;color:#a65f7d;text-align:center;font-size:12px;font-weight:700}
+.period-duration:empty{display:none}
+[dir=rtl] .period-duration{text-align:center}
