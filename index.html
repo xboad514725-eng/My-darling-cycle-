@@ -8,7 +8,22 @@
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
 </head>
-<body><main class="page-shell">
+<body class="locked"><section class="login-screen" id="loginScreen" aria-label="Welcome">
+  <div class="login-card">
+    <div class="login-heart">♡</div>
+    <p class="login-kicker">A LITTLE SPACE, JUST FOR YOU</p>
+    <h1>Welcome, Sarah</h1>
+    <p class="login-copy">Enter your name to open Her Cycle.</p>
+    <form id="loginForm" autocomplete="off">
+      <label class="login-label" for="loginName">Your name</label>
+      <input id="loginName" name="username" type="text" placeholder="Sarah" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+      <button class="login-submit" type="submit">Continue <span aria-hidden="true">♡</span></button>
+      <p class="login-error" id="loginError" role="alert" hidden>Please enter Sarah to continue.</p>
+    </form>
+    <p class="login-small">Her Cycle · With care</p>
+  </div>
+</section>
+<main class="page-shell">
 <header class="topbar"><a class="brand" href="#" aria-label="Her Cycle home"><span class="brand-mark">♡</span><span>Her <i>Cycle</i></span></a><button class="language-button" id="languageButton" type="button">العربية</button></header>
 <section class="hero"><div class="eyebrow"><span class="sparkle">✦</span><span data-i18n="eyebrow">A little care, every cycle</span></div><h1 data-i18n="title">Your cycle,<br><em>gently in sync.</em></h1><p class="intro" data-i18n="intro">A calm little space to keep track of the next expected period date.</p><div class="flower flower-one">✿</div><div class="flower flower-two">✧</div></section>
 <section class="love-note" aria-label="A loving note"><div class="love-note-heart">♡</div><span class="love-note-kicker" data-i18n="loveKicker">A little note for you</span><p data-i18n="loveMessage">I’m always by your side, even in the smallest things. Because even the simplest things in your life matter to me. Your little moments will always have a big place in my heart. ❤️</p></section>
@@ -30,4 +45,28 @@
 <p class="calendar-note" data-i18n="calendarNote">The marked date is an estimate based on a 28-day cycle.</p>
 </section>
 <footer class="footer"><div class="heart-line">♡</div><p data-i18n="privacy">Your cycle date stays on this device. No account, password, or personal details.</p><p class="note" data-i18n="estimate">Estimates use a 28-day cycle and may not match your actual cycle.</p><span class="footer-brand">HER CYCLE · WITH CARE</span></footer>
-</main></body></html>
+</main>
+<script>
+(()=> {
+  const KEY = "her-cycle-name-session";
+  const screen = document.getElementById("loginScreen");
+  const form = document.getElementById("loginForm");
+  const field = document.getElementById("loginName");
+  const error = document.getElementById("loginError");
+  const unlock = () => { document.body.classList.remove("locked"); screen.hidden = true; };
+  try { if (sessionStorage.getItem(KEY) === "yes") unlock(); } catch (_) {}
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    if (field.value.trim().toLowerCase() === "sarah") {
+      try { sessionStorage.setItem(KEY, "yes"); } catch (_) {}
+      error.hidden = true;
+      unlock();
+    } else {
+      error.hidden = false;
+      field.focus();
+    }
+  });
+  field.focus();
+})();
+</script>
+</body></html>
