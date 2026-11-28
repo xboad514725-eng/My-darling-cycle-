@@ -2,13 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fff7fa"><meta name="description" content="Her Cycle — a gentle, private period date reminder.">
+<meta name="theme-color" content="#fff7fa"><link rel="manifest" href="manifest.json"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon.svg"><meta name="description" content="Her Cycle — a gentle, private period date reminder.">
 <title>Her Cycle</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
 </head>
-<body class="locked"><section class="login-screen" id="loginScreen" aria-label="Welcome">
+<body class="locked">
+<section class="install-screen" id="installScreen" hidden aria-label="Install Her Cycle">
+  <div class="install-card">
+    <div class="install-icon">♡</div>
+    <p class="install-kicker">MADE WITH LOVE</p>
+    <h2>Keep Her Cycle close</h2>
+    <p class="install-copy">Install Her Cycle on your phone for quick, easy access anytime.</p>
+    <button class="install-submit" id="installButton" type="button">Install App</button>
+    <button class="install-later" id="installLater" type="button">Maybe later</button>
+    <p class="install-help" id="installHelp" hidden>Tap your browser menu, then choose <strong>Add to Home screen</strong> or <strong>Install app</strong>.</p>
+  </div>
+</section><section class="login-screen" id="loginScreen" aria-label="Welcome">
   <div class="login-card">
     <div class="login-heart">♡</div>
     <p class="login-kicker">A LITTLE SPACE, JUST FOR YOU</p>
@@ -53,7 +64,7 @@
   const form = document.getElementById("loginForm");
   const field = document.getElementById("loginName");
   const error = document.getElementById("loginError");
-  const unlock = () => { document.body.classList.remove("locked"); screen.hidden = true; };
+  const unlock = () => { document.body.classList.remove("locked"); screen.hidden = true; document.dispatchEvent(new Event("hercycle:ready")); };
   try { if (sessionStorage.getItem(KEY) === "yes") unlock(); } catch (_) {}
   form.addEventListener("submit", event => {
     event.preventDefault();
@@ -67,6 +78,54 @@
     }
   });
   field.focus();
+})();
+</script>
+
+<script>
+(()=> {
+  let installEvent = null;
+  const screen = document.getElementById("installScreen");
+  const installButton = document.getElementById("installButton");
+  const laterButton = document.getElementById("installLater");
+  const help = document.getElementById("installHelp");
+  const alreadyInstalled = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+  const showInstall = () => {
+    if (alreadyInstalled()) return;
+    try { if (localStorage.getItem("her-cycle-install-dismissed") === "yes") return; } catch (_) {}
+    screen.hidden = false;
+  };
+  window.addEventListener("beforeinstallprompt", event => {
+    event.preventDefault();
+    installEvent = event;
+    installButton.textContent = "Install App";
+    help.hidden = true;
+  });
+  window.addEventListener("appinstalled", () => {
+    screen.hidden = true;
+    installEvent = null;
+  });
+  installButton.addEventListener("click", async () => {
+    if (installEvent) {
+      installEvent.prompt();
+      await installEvent.userChoice;
+      installEvent = null;
+      screen.hidden = true;
+    } else {
+      help.hidden = false;
+      installButton.textContent = "Got it";
+      installButton.onclick = () => { screen.hidden = true; };
+    }
+  });
+  laterButton.addEventListener("click", () => {
+    screen.hidden = true;
+    try { localStorage.setItem("her-cycle-install-dismissed", "yes"); } catch (_) {}
+  });
+  const originalUnlock = window.herCycleUnlock;
+  window.herCycleShowInstall = showInstall;
+  if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
+  }
+  document.addEventListener("hercycle:ready", showInstall);
 })();
 </script>
 </body></html>
