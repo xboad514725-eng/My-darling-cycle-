@@ -93,6 +93,7 @@
   const help = document.getElementById("installHelp");
   const alreadyInstalled = () => window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
   const showInstall = () => {
+    if (window.Capacitor && typeof window.Capacitor.isNativePlatform === "function" && window.Capacitor.isNativePlatform()) return;
     if (alreadyInstalled()) return;
     try { if (localStorage.getItem("her-cycle-install-dismissed") === "yes") return; } catch (_) {}
     screen.hidden = false;
