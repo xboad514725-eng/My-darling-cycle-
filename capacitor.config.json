@@ -1,0 +1,11 @@
+{
+  "appId": "com.hercycle.sarah",
+  "appName": "Her Cycle",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
