@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7fa">
+  <meta name="description" content="Her Cycle — a gentle, private period date reminder.">
+  <title>Her Cycle</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Cairo:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Her Cycle home">
+        <span class="brand-mark">♡</span>
+        <span>Her <i>Cycle</i></span>
+      </a>
+      <button class="language-button" id="languageButton" type="button" aria-label="Switch language">العربية</button>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span class="sparkle">✦</span><span data-i18n="eyebrow">A little care, every cycle</span></div>
+      <h1 data-i18n="title">Your cycle,<br><em>gently in sync.</em></h1>
+      <p class="intro" data-i18n="intro">A calm little space to keep track of the next expected period date.</p>
+      <div class="flower flower-one">✿</div>
+      <div class="flower flower-two">✧</div>
+    </section>
+
+    <section class="main-card" aria-labelledby="countdownTitle">
+      <div class="card-topline">
+        <span class="status-dot"></span>
+        <span data-i18n="nextPeriod">NEXT EXPECTED PERIOD</span>
+      </div>
+      <div class="countdown-area">
+        <div class="count-number" id="daysCount">—</div>
+        <div class="count-label" id="countLabel" data-i18n="daysToGo">days to go</div>
+      </div>
+      <div class="date-display" id="expectedDate" aria-live="polite" data-i18n="addDate">Add your last period date</div>
+      <div class="card-divider"></div>
+      <label class="field-label" for="lastPeriod" data-i18n="lastPeriodLabel">First day of the last period</label>
+      <div class="date-field-wrap">
+        <input id="lastPeriod" type="date" autocomplete="off">
+      </div>
+      <p class="field-hint" data-i18n="dateHint">Only this date is needed. Your date stays saved on this device.</p>
+      <div class="message" id="message" role="status" aria-live="polite"></div>
+    </section>
+
+    <footer class="footer">
+      <div class="heart-line">♡</div>
+      <p data-i18n="privacy">Your cycle date stays on this device. No account, password, or personal details.</p>
+      <p class="note" data-i18n="estimate">Estimates use a 28-day cycle and may not match your actual cycle.</p>
+      <span class="footer-brand">HER CYCLE · WITH CARE</span>
+    </footer>
+  </main>
+</body>
+</html>
