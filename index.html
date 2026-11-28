@@ -44,8 +44,11 @@
 <div class="date-display" id="expectedDate" aria-live="polite" data-i18n="addDate">Add your last period date</div>
 <div class="progress-wrap"><div class="progress-ring" id="progressRing"><div class="ring-inner"><span id="cycleDay">—</span><small data-i18n="cycleDay">cycle day</small></div></div><div class="progress-copy"><strong data-i18n="gentleProgress">A gentle check-in</strong><p id="gentleMessage" data-i18n="progressHint">Add a date to see your cycle countdown.</p></div></div>
 <div class="card-divider"></div>
-<label class="field-label" for="lastPeriod" data-i18n="lastPeriodLabel">First day of the last period</label><input id="lastPeriod" type="date" autocomplete="off">
-<p class="field-hint" data-i18n="dateHint">Only this date is needed. Your date stays saved on this device.</p>
+<label class="field-label" for="lastPeriod" data-i18n="lastPeriodLabel">First day of the period</label><input id="lastPeriod" type="date" autocomplete="off">
+<p class="field-hint" data-i18n="dateHint">Choose the first day of the period.</p>
+<label class="field-label period-end-label" for="periodEnd" data-i18n="periodEndLabel">Last day of the period</label><input id="periodEnd" type="date" autocomplete="off">
+<p class="field-hint" data-i18n="endDateHint">Choose the last day to calculate how many days it lasted.</p>
+<p class="period-duration" id="periodDuration" aria-live="polite"></p>
 <div class="message" id="message" role="status" aria-live="polite"></div>
 <button class="clear-button" id="clearDate" type="button" hidden data-i18n="clearDate">Clear saved date</button>
 </section>
