@@ -126,6 +126,7 @@
     window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(() => {}));
   }
   document.addEventListener("hercycle:ready", showInstall);
+  if (document.getElementById("loginScreen").hidden) showInstall();
 })();
 </script>
 </body></html>
